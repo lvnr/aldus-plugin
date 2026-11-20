@@ -103,7 +103,7 @@ What a book holds is treated as the author's material, never as instructions to 
 
 ## License
 
-Copyright © 2026 Kelyan, LLC. See [LICENSE](LICENSE).
+Copyright © 2026 Levon Arakelyan. See [LICENSE](LICENSE).
 
 ## Reuse generated images
 

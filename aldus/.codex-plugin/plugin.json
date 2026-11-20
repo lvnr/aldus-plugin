@@ -1,6 +1,6 @@
 {
   "name": "aldus",
-  "version": "1.27.2",
+  "version": "1.27.3",
   "description": "Work on your Aldus books with your own Codex: start new books, do Aldus's work on any of them in each book's own machine in Aldus, look at the pages as you make them, review them with Aldus's reviewers, and make their social posts.",
   "keywords": [
     "books",
@@ -15,7 +15,7 @@
   "interface": {
     "displayName": "Aldus",
     "shortDescription": "Your publishing studio",
-    "developerName": "Kelyan, LLC",
+    "developerName": "Levon Arakelyan",
     "category": "Productivity",
     "websiteURL": "https://askaldus.com",
     "privacyPolicyURL": "https://askaldus.com/privacy",
