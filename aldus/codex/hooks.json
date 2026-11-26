@@ -1,5 +1,5 @@
 {
-  "description": "Aldus for Codex: tells a new session about Aldus's waiting work, and after a finished Aldus job asks for the next one while autopilot is on (at most 8 in a row).",
+  "description": "Aldus for Codex: tells a new session about Aldus's waiting work, blocks stopping with uncommitted local book changes, and after a finished Aldus job asks for the next one while autopilot is on (at most 8 in a row).",
   "hooks": {
     "SessionStart": [
       {
@@ -9,7 +9,10 @@
     ],
     "Stop": [
       {
-        "hooks": [{ "type": "command", "command": "node \"${PLUGIN_ROOT}/codex/hooks/next-job.mjs\"", "timeout": 10 }]
+        "hooks": [
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/codex/hooks/check-clean-workspace.mjs\"", "timeout": 10 },
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/codex/hooks/next-job.mjs\"", "timeout": 10 }
+        ]
       }
     ]
   }

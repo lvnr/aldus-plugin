@@ -19,11 +19,24 @@ The author's request is in their message.
 3. **Do the job** as `take_job`'s answer and Aldus's procedures say: `get_procedure run-aldus` first, then each procedure `take_job` lists, before the steps it covers. Work entirely through the Aldus tools, and finish with `finish_job`. If `finish_job` names a procedure you never read, read it and check the work against it before finishing. When the author asked for more than one stage, take the next stage the same way once one is finished, until the stages they asked for are done.
 4. **Tell the author**, in a line or two, what you did and what waits on them, with the book's address in Aldus where they can see it.
 
-Aldus is the author's publishing studio. Each book lives in Aldus, in a machine of its own: its files, its tools and its renders are there, never on this computer. You reach it only through the Aldus tools. The author follows the work in Aldus, in their browser, as you do it.
+Aldus is the author's publishing studio. You work on their books either locally with `@aldus/cli` (Claude Code or Codex CLI editing a local book folder and committing atomic checkpoints back to Aldus) or directly through the Aldus connector tools. The author follows the work in Aldus, in their browser, as you do it.
+
+## Local-first workflow (`@aldus/cli`)
+
+When editing a book locally in Claude Code or Codex CLI, use `@aldus/cli` with zero hosted sandbox:
+
+1. `aldus init <bookId>` and `aldus pull` to fetch the book's latest committed checkpoint into a local folder.
+2. Edit manuscript, interior design, and assets locally using your normal tools.
+3. `aldus pages build` to compose and lay out pages locally with WebAssembly Matenadar, then `aldus look` to visually inspect rendered pages before continuing.
+4. `aldus push` to upload changed files and commit an atomic checkpoint with `requiredRefs` completeness verification, so the web app never sees broken books or missing assets.
+5. `aldus files make` when building final print and ebook deliverables.
+6. Run `aldus status --check-clean` before stopping so no local edits are left uncommitted.
+
+For direct connector checkpoint operations without the CLI, use `get_checkpoint`, `get_upload_urls`, `commit_checkpoint`, and `verify_checkpoint`.
 
 ## The rules
 
-- **The book's files stay in Aldus.** Never copy a book's files to this computer, and never use your own shell, file reading or editing for them. Use Aldus's tools instead:
+- **Keep local checkouts clean, or work through Aldus's tools.** Use `@aldus/cli` (`aldus pull`, `aldus pages build`, `aldus look`, `aldus push`, `aldus files make`, `aldus status --check-clean`) for local-first editing and atomic checkpoints (`get_checkpoint`, `get_upload_urls`, `commit_checkpoint`, `verify_checkpoint`). When working without a local checkout, use Aldus's connector tools:
   - `run_command`
   - `read_file`, `write_file`, `edit_file`
   - `list_files`, `search_files`

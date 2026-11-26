@@ -1,0 +1,16 @@
+{
+  "description": "Aldus for Claude Code: blocks stopping with uncommitted local book workspace changes or missing referenced files so Aldus never sees a partial or broken book.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/codex/hooks/check-clean-workspace.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
