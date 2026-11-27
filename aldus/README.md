@@ -2,7 +2,7 @@
 
 [Aldus](https://askaldus.com) is a publishing studio for independent authors: it researches, writes, designs and publishes books, and keeps the ledger of what they earn. This add-on helps your own Claude (or Codex) work on your Aldus books, on your own plan.
 
-Each book lives in Aldus, in a machine of its own: its files, its tools and its renders stay there. Your assistant reaches it through the Aldus connector, so nothing else is installed on your computer and no book file is copied to it. You follow the work in Aldus, in your browser, and can message, pause or stop it there.
+Each book's canonical record, revisions, and cloud builds live in Aldus. Your assistant works on your books either directly through the Aldus connector (no local files needed) or locally with `@aldus/cli` (pulling a book into a local folder, building instant WebAssembly page previews with `aldus pages build` and `aldus look`, and committing atomic checkpoints back to Aldus with `aldus push`). You follow the work in Aldus, in your browser, and can message, pause or stop it there.
 
 ## Two parts, and which you need
 
@@ -64,12 +64,12 @@ Through the connector, with or without the add-on, your assistant can:
 
 - read your books and their parts, and start new books;
 - start, take and finish Aldus's work on any of your books, or have Aldus run work that waits for you;
-- run commands, edit files and look at rendered pages in the book's own machine;
-- design a book's print pages with Aldus's layout engine, looking at every page it makes;
+- edit books locally with `@aldus/cli` (atomic checkpoints and local WebAssembly page previews) or directly through the connector's manuscript, checkpoint, and layout tools;
+- design a book's print pages and cover wraps with Matenadar, Aldus's deterministic layout engine, looking at every page it makes;
 - make a book's social posts (short videos, podcast and presenter clips, carousels, pins) and the personas and characters they're cast from, shared by all your books;
-- ask you questions through Aldus, and show you its progress on the job in Aldus.
+- ask you questions through Aldus, dismiss stale ones when your edits supersede them, and show you its progress on the job in Aldus.
 
-When it finishes a job while autopilot is on and another waits for it, Aldus hands it the next one, up to 8 in a row. Nothing on your computer has to ask for that: the add-on has no hooks.
+When it finishes a job while autopilot is on and another waits for it, Aldus hands it the next one, up to 8 in a row. A lightweight clean-workspace Stop hook warns before ending a session if a local `@aldus/cli` checkout has uncommitted edits or missing asset references.
 
 ### Codex
 
