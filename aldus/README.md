@@ -2,7 +2,12 @@
 
 [Aldus](https://askaldus.com) is a publishing studio for independent authors: it researches, writes, designs and publishes books, and keeps the ledger of what they earn. This add-on helps your own Claude (or Codex) work on your Aldus books, on your own plan.
 
-Each book's canonical record, revisions, and cloud builds live in Aldus. Your assistant works on your books either directly through the Aldus connector (no local files needed) or locally with `@aldus/cli` (pulling a book into a local folder, building instant WebAssembly page previews with `aldus pages build` and `aldus look`, and committing atomic checkpoints back to Aldus with `aldus push`). You follow the work in Aldus, in your browser, and can message, pause or stop it there.
+Each book, its versions and its files live in Aldus. Your assistant works on your books in one of two ways:
+
+- **Directly, through the Aldus connector.** Every assistant can: Claude on the web, desktop and phone, ChatGPT, Codex and Claude Code. No local files are needed.
+- **On a local copy, with the Aldus CLI** (Claude Code and Codex, in addition). Install it with `npm i -g @askaldus/cli` (or run `npx @askaldus/cli`). It pulls a book into a folder, shows its pages instantly on your computer, and sends everything back to Aldus as one checkpoint, so the book in Aldus is never half-updated.
+
+You follow the work in Aldus, in your browser, and can message, pause or stop it there. Your assistant tells you what changed for your book in plain words, with a link to the room in Aldus where you can see it.
 
 ## Two parts, and which you need
 
@@ -64,12 +69,12 @@ Through the connector, with or without the add-on, your assistant can:
 
 - read your books and their parts, and start new books;
 - start, take and finish Aldus's work on any of your books, or have Aldus run work that waits for you;
-- edit books locally with `@aldus/cli` (atomic checkpoints and local WebAssembly page previews) or directly through the connector's manuscript, checkpoint, and layout tools;
+- work on books directly through the connector, or on a local copy with `@askaldus/cli` (local page previews, and one checkpoint back to Aldus);
 - design a book's print pages and cover wraps with Matenadar, Aldus's deterministic layout engine, looking at every page it makes;
 - make a book's social posts (short videos, podcast and presenter clips, carousels, pins) and the personas and characters they're cast from, shared by all your books;
 - ask you questions through Aldus, dismiss stale ones when your edits supersede them, and show you its progress on the job in Aldus.
 
-When it finishes a job while autopilot is on and another waits for it, Aldus hands it the next one, up to 8 in a row. A lightweight clean-workspace Stop hook warns before ending a session if a local `@aldus/cli` checkout has uncommitted edits or missing asset references.
+When it finishes a job while autopilot is on and another waits for it, Aldus hands it the next one, up to 8 in a row. Inside a local book folder only, a small Stop hook asks your assistant to send its changes to Aldus before it ends the session; anywhere else it does nothing.
 
 ### Codex
 

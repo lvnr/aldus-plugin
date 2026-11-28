@@ -1,6 +1,6 @@
 ---
 name: design-book-interior
-description: "Aldus procedure, for work on an Aldus book: Design, build, look at, adjust and freeze a print interior with the Matenadar layout engine (aldus-engine layout): type, masters, running heads, chapter openers, contents and title page for prose; puzzle, solution, coloring and picture pages for page-led…"
+description: "Aldus procedure, for work on an Aldus book: Design, lay out, look at, adjust and keep a print interior with the Matenadar layout engine: type, masters, running heads, chapter openers, contents and title page for prose; puzzle, solution, coloring and picture pages for page-led books."
 user-invocable: false
 ---
 

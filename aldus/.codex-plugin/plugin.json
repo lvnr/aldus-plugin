@@ -1,7 +1,7 @@
 {
   "name": "aldus",
-  "version": "1.28.0",
-  "description": "Work on your Aldus books with your own Codex: start new books, edit locally with @aldus/cli or directly through the Aldus connector, look at pages as you make them, review them with Aldus's reviewers, and make their social posts.",
+  "version": "1.29.0",
+  "description": "Work on your Aldus books with your own Codex: start new books, work directly through the Aldus connector or on a local copy with @askaldus/cli, look at pages as you make them, review them with Aldus's reviewers, and make their social posts.",
   "keywords": [
     "books",
     "publishing",

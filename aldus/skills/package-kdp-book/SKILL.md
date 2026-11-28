@@ -1,6 +1,6 @@
 ---
 name: package-kdp-book
-description: "Aldus procedure, for work on an Aldus book: Build, inspect, validate, and assemble configured KDP interiors, covers, researched retail metadata, ready-to-upload A+ Content, provenance, and publisher-private AI-disclosure files from an approved project."
+description: "Aldus procedure, for work on an Aldus book: Make, inspect and check the configured KDP files of a finished book (print interior, ebook, paperback and hardcover cover files) and bring together what the store needs: researched retail metadata, ready-to-upload A+ Content, rights and provenance, and pu…"
 user-invocable: false
 ---
 

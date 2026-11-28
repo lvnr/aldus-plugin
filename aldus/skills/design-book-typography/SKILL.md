@@ -1,6 +1,6 @@
 ---
 name: design-book-typography
-description: "Aldus procedure, for work on an Aldus book: json); new projects use design-book-interior. Design, render, visually compare, iterate, and freeze installed-family typography for an ordinary prose-led paperback/hardcover interior."
+description: "Aldus procedure, for work on an Aldus book: For legacy books whose print interior was set on the earlier LaTeX path only; every other book uses design-book-interior."
 user-invocable: false
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: proofread-book-production
-description: "Aldus procedure, for work on an Aldus book: Proofread the actual strict Aldus release candidate across EPUB, PDF, DOCX, fixed-layout, or graphic transcript outputs before final approval. Use after strict candidate build and rerun whenever a reviewed artifact changes."
+description: "Aldus procedure, for work on an Aldus book: Proofread the actual files Aldus made for a book (EPUB, PDF, DOCX, fixed-layout, or graphic transcript outputs) before the author signs the proof. Use after the files are made and rerun whenever a reviewed file changes."
 ---
 
 # proofread-book-production

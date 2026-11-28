@@ -1,5 +1,5 @@
 {
-  "description": "Aldus for Claude Code: blocks stopping with uncommitted local book workspace changes or missing referenced files so Aldus never sees a partial or broken book.",
+  "description": "Aldus for Claude Code: inside a local Aldus book folder only, asks the assistant to push before it stops when changes or referenced files have not reached Aldus. Elsewhere it does nothing.",
   "hooks": {
     "Stop": [
       {

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Aldus's Anti-Broken-Book Stop hook for Claude Code and Codex.
-// Checks whether the current working directory is an Aldus local-first book workspace
-// (`.aldus/lock.json`). For non-Aldus projects it exits 0 silently with zero overhead.
-// For Aldus workspaces, it verifies there are no uncommitted edits and no missing
-// referenced assets — running `aldus status --check-clean --json` when available, or
-// scanning `.aldus/lock.json` directly when the CLI binary is not on PATH.
+// Aldus's clean-book Stop hook for Claude Code and Codex.
+// Acts only inside a local Aldus book folder: the working directory or the nearest
+// folder above it that holds `.aldus/lock.json` (written by `aldus init`). The home
+// folder's `~/.aldus/` (the CLI's sign-in) is never taken for a book. Anywhere else it
+// exits silently and never blocks. In a book folder it runs `aldus status --check-clean
+// --json` (or, without the CLI on PATH, scans the lock itself) and asks the assistant to
+// push when changes or referenced files have not reached Aldus.
 // Caps consecutive blocks at 2 per session via `stop_hook_active` so sessions never loop.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -341,13 +342,31 @@ function formatSummary(status) {
   return parts.join("; ") || "uncommitted local edits";
 }
 
+/** The book folder at or above `start`: the nearest one holding `.aldus/lock.json`, never the home folder or above it. */
+export function findBookRoot(start, home = os.homedir()) {
+  const homeDir = path.resolve(home);
+  let dir = path.resolve(start);
+
+  for (let depth = 0; depth < 40; depth += 1) {
+    if (dir === homeDir) return null;
+    if (existsSync(path.join(dir, LOCK_REL_PATH))) return dir;
+
+    const parent = path.dirname(dir);
+
+    if (parent === dir) return null;
+    dir = parent;
+  }
+
+  return null;
+}
+
 function main() {
   const input = readInput();
-  const cwd = typeof input.cwd === "string" && input.cwd.trim() ? path.resolve(input.cwd) : process.cwd();
-  const lockPath = path.join(cwd, LOCK_REL_PATH);
+  const start = typeof input.cwd === "string" && input.cwd.trim() ? path.resolve(input.cwd) : process.cwd();
+  const cwd = findBookRoot(start);
 
-  // Zero friction for non-Aldus projects.
-  if (!existsSync(lockPath)) {
+  // Not a book folder: never block.
+  if (!cwd) {
     return;
   }
 
@@ -398,7 +417,7 @@ function main() {
   }
 
   const detail = formatSummary(status);
-  const reason = `You have uncommitted local book changes or missing referenced files (${detail}). Run \`aldus push\` before ending the session so Aldus never sees a partial or broken book.`;
+  const reason = `This book folder has work Aldus doesn't have yet (${detail}). Run \`aldus push\`, then \`aldus status --check-clean\`, before you stop, so the book in Aldus is complete. Tell the author only what changed for their book, in plain words.`;
 
   process.stdout.write(JSON.stringify({ decision: "block", reason }));
 }

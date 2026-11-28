@@ -9,5 +9,5 @@ Aldus's natural reader, as a fresh subagent of yours. Its instructions are serve
 
 1. Start a subagent of your own for it, in a fresh context: give it only the brief the procedure says, and nothing of your own work beside it.
 2. Begin its brief with: "First call the Aldus get_procedure tool with the name `reviewers/natural-reader` and follow it, with this brief. Read it again whenever your context was compacted or summarized."
-3. Work in the local `@aldus/cli` book checkout when one is present, and use the Aldus connector tools (`get_book`, `read_part`, `read_file`, `list_files`, `search_files`) for Aldus records, previews and procedures. It writes only its own report, and changes nothing else in the book.
+3. It uses the Aldus connector tools (`get_book`, `read_part`, `download_manuscript`) for the book, its pages and procedures, and reads a local `@askaldus/cli` book folder with its own tools when one is present. It writes only its own report, and changes nothing else in the book.
 4. Wait for its report, then go on as the procedure says.
