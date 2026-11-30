@@ -5,7 +5,7 @@
 Each book, its versions and its files live in Aldus. Your assistant works on your books through the Aldus connector, whichever assistant it is: Claude on the web, desktop and phone, ChatGPT, Codex and Claude Code.
 
 - **In a chat, with no terminal.** Nothing is installed. Aldus's own machine lays out the pages and builds the files.
-- **In Claude Code or Codex.** Your assistant also uses the Aldus CLI (`npm i -g @askaldus/cli`, or `npx @askaldus/cli`). Your computer then lays out the pages and builds the files, in seconds, and the CLI keeps a copy of the book in a folder, shows its pages there, and sends every change back to Aldus at once, so the book in Aldus is never half-updated.
+- **In Claude Code or Codex.** Your assistant also uses the Aldus CLI (`npm i -g @askaldus/cli`, or `npx @askaldus/cli`). Your computer then does the page pictures and the layouts it can finish sooner than Aldus's own machine (Aldus chooses), and the CLI keeps a copy of the book in a folder, shows its pages there, and sends every change back to Aldus at once, so the book in Aldus is never half-updated.
 
 You follow the work in Aldus, in your browser, and can message, pause or stop it there. Your assistant tells you what changed for your book in plain words, with a link to the room in Aldus where you can see it.
 
