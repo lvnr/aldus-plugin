@@ -2,10 +2,10 @@
 
 [Aldus](https://askaldus.com) is a publishing studio for independent authors: it researches, writes, designs and publishes books, and keeps the ledger of what they earn. This add-on helps your own Claude (or Codex) work on your Aldus books, on your own plan.
 
-Each book, its versions and its files live in Aldus. Your assistant works on your books in one of two ways:
+Each book, its versions and its files live in Aldus. Your assistant works on your books through the Aldus connector, whichever assistant it is: Claude on the web, desktop and phone, ChatGPT, Codex and Claude Code.
 
-- **Directly, through the Aldus connector.** Every assistant can: Claude on the web, desktop and phone, ChatGPT, Codex and Claude Code. No local files are needed.
-- **On a local copy, with the Aldus CLI** (Claude Code and Codex, in addition). Install it with `npm i -g @askaldus/cli` (or run `npx @askaldus/cli`). It pulls a book into a folder, shows its pages instantly on your computer, and sends everything back to Aldus as one checkpoint, so the book in Aldus is never half-updated.
+- **In a chat, with no terminal.** Nothing is installed. Aldus's own machine lays out the pages and builds the files.
+- **In Claude Code or Codex.** Your assistant also uses the Aldus CLI (`npm i -g @askaldus/cli`, or `npx @askaldus/cli`). Your computer then lays out the pages and builds the files, in seconds, and the CLI keeps a copy of the book in a folder, shows its pages there, and sends every change back to Aldus at once, so the book in Aldus is never half-updated.
 
 You follow the work in Aldus, in your browser, and can message, pause or stop it there. Your assistant tells you what changed for your book in plain words, with a link to the room in Aldus where you can see it.
 
