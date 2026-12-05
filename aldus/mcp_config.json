@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "aldus": {
+      "url": "https://askaldus.com/api/mcp",
+      "serverUrl": "https://askaldus.com/api/mcp",
+      "timeoutSeconds": 180
+    }
+  }
+}

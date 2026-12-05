@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "aldus",
+  "displayName": "Aldus",
+  "version": "1.32.0",
+  "description": "Work on your Aldus books in Antigravity: research, write, design pages and covers, review with fresh critics, and make social posts.",
+  "logo": "logo.png",
+  "suggestedPrompts": [
+    "List my Aldus books and tell me what needs my attention",
+    "Take the next waiting Aldus job and follow its procedures",
+    "Review the laid-out pages of my book with fresh eyes"
+  ],
+  "author": {
+    "name": "Levon Arakelyan",
+    "url": "https://askaldus.com"
+  },
+  "homepage": "https://askaldus.com",
+  "repository": "https://github.com/lvnr/aldus-plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "books",
+    "publishing",
+    "self-publishing",
+    "kdp",
+    "typesetting"
+  ]
+}

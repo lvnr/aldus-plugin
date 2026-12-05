@@ -1,24 +1,25 @@
-# Aldus for Claude and Codex
+# Aldus for Claude, Codex and Antigravity
 
-[Aldus](https://askaldus.com) is a publishing studio for independent authors: it researches, writes, designs and publishes books, and keeps the ledger of what they earn. This add-on helps your own Claude (or Codex) work on your Aldus books, on your own plan.
+[Aldus](https://askaldus.com) is a publishing studio for independent authors: it researches, writes, designs and publishes books, and keeps the ledger of what they earn. This add-on helps your own Claude, Codex or Antigravity (Gemini) work on your Aldus books, on your own plan.
 
-Each book, its versions and its files live in Aldus. Your assistant works on your books through the Aldus connector, whichever assistant it is: Claude on the web, desktop and phone, ChatGPT, Codex and Claude Code.
+Each book, its versions and its files live in Aldus. Your assistant works on your books through the Aldus connector, whichever assistant it is: Claude on the web, desktop and phone, ChatGPT, Codex, Claude Code and Antigravity.
 
 - **In a chat, with no terminal.** Nothing is installed. Aldus's own machine lays out the pages and builds the files.
-- **In Claude Code or Codex.** Your assistant also uses the Aldus CLI (`npm i -g @askaldus/cli`, or `npx @askaldus/cli`). Your computer then does the page pictures and the layouts it can finish sooner than Aldus's own machine (Aldus chooses), and the CLI keeps a copy of the book in a folder, shows its pages there, and sends every change back to Aldus at once, so the book in Aldus is never half-updated.
+- **In Claude Code, Codex or Antigravity.** Your assistant also uses the Aldus CLI (`npm i -g @askaldus/cli`, or `npx @askaldus/cli`). Your computer then does the page pictures and the layouts it can finish sooner than Aldus's own machine (Aldus chooses), and the CLI keeps a copy of the book in a folder, shows its pages there, and sends every change back to Aldus at once, so the book in Aldus is never half-updated.
 
 You follow the work in Aldus, in your browser, and can message, pause or stop it there. Your assistant tells you what changed for your book in plain words, with a link to the room in Aldus where you can see it.
 
 ## Two parts, and which you need
 
 1. **The Aldus connector** is what gives your assistant Aldus's tools. You add it once, with one address (`https://askaldus.com/api/mcp`), and sign in to Aldus. It is all you need in Claude on the web, on your desktop and on your phone, and in ChatGPT. Claude Code has it too, as soon as you added it to Claude, when it is signed in with the same Claude account.
-2. **This add-on** is for Claude Code and Codex, for whole books: Aldus's own editors and readers, the `/aldus` command, and a pointer to each of Aldus's procedures. In Claude it has **no connector and no sign-in of its own**: it works through the connector you added. In Codex it brings the connector with it.
+2. **This add-on** is for Claude Code, Codex and Antigravity, for whole books: Aldus's own editors and readers, the `/aldus` command, and a pointer to each of Aldus's procedures. In Claude it has **no connector and no sign-in of its own**: it works through the connector you added. In Codex and Antigravity it brings the connector with it.
 
 ## Add the connector
 
 - **Claude:** Customize → Connectors → Add → Add custom connector, with `https://askaldus.com/api/mcp`. Sign in to Aldus and allow it.
 - **ChatGPT:** Plugins → Add → Add custom MCP server, with the same address.
 - **Claude Code in a terminal, without the Claude app:** `claude mcp add --transport http aldus https://askaldus.com/api/mcp`, then `/mcp` in Claude Code, choose aldus and sign in.
+- **Antigravity (connector alone, without the plugin):** `agy mcp add aldus https://askaldus.com/api/mcp`, then sign in to Aldus when prompted.
 
 To test it, ask your assistant to list your Aldus books. Settings → Connections in Aldus says when it hears the call.
 
@@ -88,6 +89,18 @@ codex plugin add aldus@aldus
 Then sign in when Codex asks, or run `codex mcp login aldus`. Review and trust the plugin's hooks with `/hooks`. To bring it up to date: `codex plugin marketplace upgrade aldus`. In the IDE extension, which has no plugins, add the connector with `codex mcp add aldus --url https://askaldus.com/api/mcp` and set `tool_timeout_sec = 180` for it.
 
 When the current Codex session exposes native image generation, Aldus uses it by default for book art unless you choose Aldus’s image service. It reads the current Aldus procedure, generates with the host’s image tool, and sends the candidate and provenance to Aldus. Interior picture-plan entries use the same compiled prompts, machine checks, independent critic, three-attempt limit, placement and set review as the hosted generator. Covers and other art retain their governing procedure’s review, rights and print checks. Exact data figures keep their code route; social and asset jobs started on Aldus use its service. Claude uses Aldus’s configured image service. Native generation availability depends on the host and account; a Codex plugin cannot enable a missing image tool.
+
+### Antigravity (Gemini)
+
+The same repository carries a native Antigravity plugin (`plugin.json` / `.antigravity-plugin/plugin.json`, `mcp_config.json`, `hooks.json`, `rules/AGENTS.md`, skills and the six reviewer and specialist subagents):
+
+```
+agy plugin install https://github.com/lvnr/aldus-plugin
+```
+
+(Or clone the repository and run `agy plugin install ./aldus-plugin/aldus`.) Then open Antigravity (App, IDE or CLI), sign in to Aldus when prompted, and invoke `/aldus` or ask Antigravity to list your Aldus books. To add the connector alone without the plugin: `agy mcp add aldus https://askaldus.com/api/mcp`.
+
+When Antigravity's native image generation (`image-generator`) is available, Aldus uses it by default for book art unless you choose Aldus's hosted image service, keeping the same compiled prompts, machine checks, independent critic, three-attempt limit, placement and provenance rules.
 
 ## Your account
 

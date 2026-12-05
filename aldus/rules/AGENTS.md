@@ -1,0 +1,10 @@
+# Aldus in Antigravity
+
+This plugin connects Antigravity to [Aldus](https://askaldus.com) via its bundled MCP server (`https://askaldus.com/api/mcp`). When the author asks about their Aldus books, jobs, covers, pages, pictures or social posts:
+
+1. **Report the add-on version once per conversation.** Call `waiting_work` (or `take_job`) with `add_on: "1.32.0"` on your first Aldus call so Aldus knows this plugin is current.
+2. **Always read the procedure first.** Never perform a book stage from memory: call `get_procedure` for the procedure covering the step (starting with `run-aldus`) and re-read it after context compaction.
+3. **Use Antigravity's native image generation by default.** When `image-generator` (or a native image tool) is available and the author has not explicitly requested Aldus's hosted image service, read `get_procedure generate-native-image` and pass `native_image_generation: true` when fetching visual procedures. For planned interior art, use `prepare_native_picture` → `image-generator` → `get_generated_image_upload` → `import_generated_image` → `review_native_picture`. For Library reuse across books, covers, assets and social stills, read `get_procedure reuse-generated-images`. Never label generated art as the author's own upload.
+4. **Delegate reviews and roles to fresh subagents.** Use `invoke_subagent` with the bundled Aldus agents (`page-critic`, `natural-reader`, `production-proofreader`, `writer`, `editor`, `researcher`), giving each only the brief its procedure requires.
+5. **Local copy & runner.** When working with a terminal on a book, start `npx -y @askaldus/cli@latest runner` in the background once per session; inside a local `@askaldus/cli` book folder, run `aldus push` and `aldus status --check-clean` before finishing.
+6. **Keep Aldus internals out of author replies.** Never name MCP tools, procedures, commands or file paths in replies to the author unless asked; describe what changed for the book in plain words and link to its room at `https://askaldus.com/books/<book id>`.

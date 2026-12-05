@@ -1,0 +1,12 @@
+{
+  "aldus-clean-workspace": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./scripts/antigravity-clean-workspace.mjs",
+        "timeout": 10
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: generate-native-image
-description: "Make picture candidates for an Aldus book with Codex's native image tool, upload them to the book and preserve generated provenance for review. Use only when the current host has image generation."
+description: "Make picture candidates for an Aldus book with Codex's or Antigravity's native image tool, upload them to the book and preserve generated provenance for review. Use only when the current host has image generation."
 ---
 
 # generate-native-image
