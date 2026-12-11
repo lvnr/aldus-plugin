@@ -72,7 +72,7 @@ Through the connector, with or without the add-on, your assistant can:
 - start, take and finish Aldus's work on any of your books, or have Aldus run work that waits for you;
 - work on books directly through the connector, or on a local copy with `@askaldus/cli` (local page previews, and one checkpoint back to Aldus);
 - design a book's print pages and cover wraps with Matenadar, Aldus's deterministic layout engine, looking at every page it makes;
-- make a book's social posts (short videos, podcast and presenter clips, carousels, pins) and the personas and characters they're cast from, shared by all your books;
+- make a book's social posts (short videos, tabletop Book Desk page-marking and coloring reels with 3D camera inspection, podcast and presenter clips, carousels, pins) and the personas and characters they're cast from, shared by all your books;
 - ask you questions through Aldus, dismiss stale ones when your edits supersede them, and show you its progress on the job in Aldus.
 
 When it finishes a job while autopilot is on and another waits for it, Aldus hands it the next one, up to 8 in a row. Inside a local book folder only, a small Stop hook asks your assistant to send its changes to Aldus before it ends the session; anywhere else it does nothing.

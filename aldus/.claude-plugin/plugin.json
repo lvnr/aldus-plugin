@@ -1,7 +1,7 @@
 {
   "name": "aldus",
   "displayName": "Aldus",
-  "version": "1.33.0",
+  "version": "1.34.0",
   "description": "Work on your Aldus books with your own Claude: start new books, work directly through the Aldus connector or on a local copy with @askaldus/cli, look at pages as you make them, review them with Aldus's reviewers, and make their social posts from your shared personas and characters.",
   "author": {
     "name": "Levon Arakelyan",
