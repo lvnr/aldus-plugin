@@ -2,6 +2,8 @@
 
 [Aldus](https://askaldus.com) is a publishing studio for independent authors: it researches, writes, designs and publishes books, and keeps the ledger of what they earn. This add-on helps your own Claude, Codex or Antigravity (Gemini) work on your Aldus books, on your own plan.
 
+Workspace owners can also work on direct sales. Ask your assistant to draft a bookstore, prepare editions and artwork, check printing costs, compare sales by title, or help with an order. Sensitive actions show a preview for your approval. Complete your payment account and seller agreement in Aldus.
+
 Each book, its versions and its files live in Aldus. Your assistant works on your books through the Aldus connector, whichever assistant it is: Claude on the web, desktop and phone, ChatGPT, Codex, Claude Code and Antigravity.
 
 - **In a chat, with no terminal.** Nothing is installed. Aldus's own machine lays out the pages and builds the files.
